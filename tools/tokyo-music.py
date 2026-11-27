@@ -21,8 +21,8 @@ DOWNLOAD
     clearance cookie and the User-Agent it was issued to. The cookie is read
     from your Firefox profile (visit https://lucida.to in Firefox when it has
     expired) unless "cf_clearance" is set in the config or $TOKYO_CF_CLEARANCE;
-    the User-Agent is "user_agent" in the config, or derived from
-    `firefox --version`. Lists are archived after a run without failures.
+    the User-Agent is "user_agent" in the config, or derived from the
+    installed Firefox's `--version` (firefox, firefox-bin or firefox-esr). Lists are archived after a run without failures.
 
 IMPORT
     In order: repair Ogg files with a broken last page; set genres and box-set
@@ -215,16 +215,23 @@ def firefox_cookie(host: str = LUCIDA_HOST, name: str = "cf_clearance",
     return best
 
 
-def firefox_user_agent() -> str | None:
-    try:
-        out = subprocess.run(["firefox", "--version"], capture_output=True, text=True).stdout
-    except OSError:
-        return None
-    m = re.search(r"(\d+)\.\d+", out)
-    if not m:
-        return None
-    version = f"{m.group(1)}.0"
-    return f"Mozilla/5.0 (X11; Linux x86_64; rv:{version}) Gecko/20100101 Firefox/{version}"
+# Gentoo's binary and ESR packages install only these names, not `firefox`.
+FIREFOX_COMMANDS = ("firefox", "firefox-bin", "firefox-esr")
+
+
+def firefox_user_agent(commands: tuple[str, ...] = FIREFOX_COMMANDS) -> str | None:
+    """User-Agent of the first installed Firefox that reports its version."""
+    for command in commands:
+        try:
+            out = subprocess.run([command, "--version"], capture_output=True, text=True,
+                                 timeout=20).stdout
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        m = re.search(r"Firefox (\d+)\.\d+", out)
+        if m:
+            version = f"{m.group(1)}.0"
+            return f"Mozilla/5.0 (X11; Linux x86_64; rv:{version}) Gecko/20100101 Firefox/{version}"
+    return None
 
 
 def credentials(cfg: dict) -> tuple[str, str] | str:
