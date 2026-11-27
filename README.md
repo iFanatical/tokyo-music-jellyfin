@@ -128,14 +128,16 @@ ln -s "$PWD/bin/tokyo-music" ~/.local/bin/tokyo-music
 ```
 
 ```bash
-# 1. Add Amazon artist URLs to ~/Downloads/downloaded-music/ripped/artists.txt
+# Everything lives in ~/lucida: artists.txt, album-lists/, downloads/, archive/
+# 1. Add Amazon artist URLs to ~/lucida/artists.txt (album URLs go straight
+#    into any .txt file in ~/lucida/album-lists/ instead)
 tokyo-music discover          # one list per artist in album-lists/, titles as comments
 #    Review the lists: releases flagged "ALTERNATE EDITION" are the same album
 #    in another edition; delete the lines you don't want.
-tokyo-music download          # lucida fetches every list into move/
+tokyo-music download          # lucida fetches every list into downloads/
 tokyo-music download --retry  # only what the last run failed
 tokyo-music import            # dry run: repairs, genres, discs, destinations
-tokyo-music import --apply    # write tags, copy into the library, clean up move/
+tokyo-music import --apply    # write tags, copy into the library, clean up downloads/
 ```
 
 - **discover** names each list after the artist's Amazon ID, so re-running it
@@ -144,16 +146,16 @@ tokyo-music import --apply    # write tags, copy into the library, clean up move
 - **download** needs lucida.to's Cloudflare `cf_clearance` cookie and the
   User-Agent it was issued to. The cookie is read from your Firefox profile, so
   when it has expired, visit https://lucida.to in Firefox and run the command
-  again; the User-Agent is derived from `firefox --version` unless
-  `user_agent` is set in the config. Lists are archived after a clean run.
+  again; the User-Agent is derived from the installed Firefox (`firefox`,
+  `firefox-bin` or `firefox-esr`) unless `user_agent` is set in the config. Lists are archived after a clean run.
 - **import** repairs Ogg files with a broken last page, sets genres and box-set
   disc numbers from Deezer (gaps filled from the artist's albums in Jellyfin,
   then MusicBrainz), warns about folders holding two editions, and then runs
   `import-music.py` with the settled artist spellings
   (`tools/artist-canonical.json` merged with `~/.config/tokyo-music/canonical.json`).
   Covers and lyrics are copied with the audio, albums already in the library
-  are skipped and left in `move/`, Jellyfin rescans, and emptied folders and
-  lucida reports are cleared from `move/`. Tag writes are logged under
+  are skipped and left in `downloads/`, Jellyfin rescans, and emptied folders and
+  lucida reports are cleared from `downloads/`. Tag writes are logged under
   `~/.config/tokyo-music/import-undo/` for `fix-from-deezer.py --undo`.
 
 Paths and the Jellyfin URL can be changed in `~/.config/tokyo-music/config.json`;

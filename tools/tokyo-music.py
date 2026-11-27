@@ -22,7 +22,8 @@ DOWNLOAD
     from your Firefox profile (visit https://lucida.to in Firefox when it has
     expired) unless "cf_clearance" is set in the config or $TOKYO_CF_CLEARANCE;
     the User-Agent is "user_agent" in the config, or derived from the
-    installed Firefox's `--version` (firefox, firefox-bin or firefox-esr). Lists are archived after a run without failures.
+    installed Firefox's `--version` (firefox, firefox-bin or firefox-esr).
+    Lists are archived after a run without failures.
 
 IMPORT
     In order: repair Ogg files with a broken last page; set genres and box-set
@@ -35,10 +36,10 @@ IMPORT
 
 CONFIG
     ~/.config/tokyo-music/config.json, all keys optional:
-      root          ~/Downloads/downloaded-music
-      artists       <root>/ripped/artists.txt
+      root          ~/lucida
+      artists       <root>/artists.txt
       lists         <root>/album-lists
-      inbox         <root>/move
+      inbox         <root>/downloads
       archive       <root>/archive
       library       /mnt/servers/jellyfin/srv/music/library
       jellyfin_url  https://fanatical.privatedns.org
@@ -68,10 +69,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CONFIG_DIR = Path("~/.config/tokyo-music").expanduser()
 DEFAULTS = {
-    "root": "~/Downloads/downloaded-music",
-    "artists": "{root}/ripped/artists.txt",
+    "root": "~/lucida",
+    "artists": "{root}/artists.txt",
     "lists": "{root}/album-lists",
-    "inbox": "{root}/move",
+    "inbox": "{root}/downloads",
     "archive": "{root}/archive",
     "library": "/mnt/servers/jellyfin/srv/music/library",
     "jellyfin_url": "https://fanatical.privatedns.org",

@@ -71,7 +71,7 @@ TRACK_RE = re.compile(r"^(\d{2}) - .+\.flac$", re.IGNORECASE)
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("source", nargs="?", default="~/Downloads/downloaded-music/move")
+    ap.add_argument("source", nargs="?", default="~/lucida/downloads")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
     root = Path(args.source).expanduser().resolve()
