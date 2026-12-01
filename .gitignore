@@ -53,3 +53,7 @@ non-flac-tracks.ods
 
 # Deployment-specific client settings; see config.example.js
 config.js
+
+# Jellyfin plugin build output
+jellyfin-plugin/*/bin/
+jellyfin-plugin/*/obj/

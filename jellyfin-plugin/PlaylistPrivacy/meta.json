@@ -1,0 +1,15 @@
+{
+  "category": "General",
+  "changelog": "Initial version",
+  "description": "Turns public playlists owned by the listed users back to private.",
+  "guid": "a180492d-951c-424b-b8f5-546965c21dbf",
+  "name": "Playlist Privacy",
+  "overview": "Keeps chosen users' playlists private",
+  "owner": "local",
+  "targetAbi": "10.11.0.0",
+  "timestamp": "2026-12-01T00:00:00.0000000Z",
+  "version": "1.0.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "assemblies": []
+}
